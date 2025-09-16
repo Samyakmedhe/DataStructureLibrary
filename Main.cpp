@@ -1,5 +1,6 @@
+
 #include <iostream>
-#include "DataStructureLibrary.cpp" // Your library
+#include "DataStructureLibrary.cpp"  // Include your library directly
 using namespace std;
 
 // ================= STACK MENU =================
@@ -88,6 +89,52 @@ void DoublyCLLMenu() {
     } while(choice != 0);
 }
 
+// ================= SINGLY GENERIC LINKED LIST MENU =================
+void SinglyLGenMenu() {
+    SinglyLGen<int> slg;
+    int choice, val, pos;
+    do {
+        cout << "\n--- SINGLY GENERIC LINKED LIST MENU ---\n";
+        cout << "1. InsertFirst 2. InsertLast 3. InsertAtPos\n";
+        cout << "4. DeleteFirst 5. DeleteLast 6. DeleteAtPos\n";
+        cout << "7. Display 8. Count 0. Back\nChoice: ";
+        cin >> choice;
+        switch(choice) {
+            case 1: cout << "Enter value: "; cin >> val; slg.InsertFirst(val); break;
+            case 2: cout << "Enter value: "; cin >> val; slg.InsertLast(val); break;
+            case 3: cout << "Enter value and position: "; cin >> val >> pos; slg.InsertAtPos(val,pos); break;
+            case 4: slg.DeleteFirst(); break;
+            case 5: slg.DeleteLast(); break;
+            case 6: cout << "Enter position: "; cin >> pos; slg.DeleteAtPos(pos); break;
+            case 7: slg.Display(); break;
+            case 8: cout << "Count: " << slg.Count() << endl; break;
+        }
+    } while(choice != 0);
+}
+
+// ================= DOUBLY GENERIC LINKED LIST MENU =================
+void DoublyLGenMenu() {
+    DoublyLGen<int> dlg;
+    int choice, val, pos;
+    do {
+        cout << "\n--- DOUBLY GENERIC LINKED LIST MENU ---\n";
+        cout << "1. InsertFirst 2. InsertLast 3. InsertAtPos\n";
+        cout << "4. DeleteFirst 5. DeleteLast 6. DeleteAtPos\n";
+        cout << "7. Display 8. Count 0. Back\nChoice: ";
+        cin >> choice;
+        switch(choice) {
+            case 1: cout << "Enter value: "; cin >> val; dlg.InsertFirst(val); break;
+            case 2: cout << "Enter value: "; cin >> val; dlg.InsertLast(val); break;
+            case 3: cout << "Enter value and position: "; cin >> val >> pos; dlg.InsertAtPos(val,pos); break;
+            case 4: dlg.DeleteFirst(); break;
+            case 5: dlg.DeleteLast(); break;
+            case 6: cout << "Enter position: "; cin >> pos; dlg.DeleteAtPos(pos); break;
+            case 7: dlg.Display(); break;
+            case 8: cout << "Count: " << dlg.Count() << endl; break;
+        }
+    } while(choice != 0);
+}
+
 // ================= BST MENU =================
 void BSTMenu() {
     BST<int> bst;
@@ -150,7 +197,7 @@ void SearchingMenu() {
             case 2:
                 cout << "Enter key: "; cin >> key;
                 {
-                    int idx = searcher.BinarySearch(arr,n,key); // Correct call
+                    int idx = searcher.BinarySearch(arr,n,key);
                     if(idx!=-1) cout << "Found at index " << idx << endl;
                     else cout << "Not Found\n";
                 } break;
@@ -164,7 +211,8 @@ int main() {
     do {
         cout << "\n=== MAIN MENU ===\n";
         cout << "1. Stack\n2. Queue\n3. SinglyCLL\n4. DoublyCLL\n";
-        cout << "5. BST\n6. Sorting\n7. Searching\n0. Exit\nChoice: ";
+        cout << "5. BST\n6. Sorting\n7. Searching\n";
+        cout << "8. SinglyLGen\n9. DoublyLGen\n0. Exit\nChoice: ";
         cin >> choice;
 
         switch(choice) {
@@ -175,10 +223,11 @@ int main() {
             case 5: BSTMenu(); break;
             case 6: SortingMenu(); break;
             case 7: SearchingMenu(); break;
+            case 8: SinglyLGenMenu(); break;
+            case 9: DoublyLGenMenu(); break;
         }
     } while(choice != 0);
 
-    cout << "Exiting program....\n";
-    cout << "Thankyou for using Application 😊\n";
+    cout << "Exiting program....\nThank you for using Application 😊\n";
     return 0;
 }
